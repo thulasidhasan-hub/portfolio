@@ -97,7 +97,10 @@ section.alt { background: var(--alt-bg); }
 }
 .hero-img {
   max-width: 280px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: 50%;
+  border: 4px solid var(--brand);
   box-shadow: 0 0 60px rgba(124, 58, 237, 0.5);
 }
 
