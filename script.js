@@ -28,13 +28,31 @@
   // Make the label correct on first load
   applyTheme(root.getAttribute('data-bs-theme') === 'light' ? 'light' : 'dark');
 
-  /* ---------- 2. Close the mobile menu after tapping a link ---------- */
+  /* ---------- 2. Menu links: close the mobile menu and scroll to the section ---------- */
   var menu = document.getElementById('navMenu');
-  document.querySelectorAll('#navMenu .nav-link').forEach(function (link) {
-    link.addEventListener('click', function () {
+  var navHeight = 60; // height of the fixed top bar when the menu is closed
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var id = link.getAttribute('href').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) { return; }
+
+      event.preventDefault();
+
+      // Close the phone menu if it is open
       if (menu.classList.contains('show') && window.bootstrap) {
-        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
       }
+      // Remove the grey focus ring left on the menu button
+      if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+
+      // Scroll so the section title sits just below the top bar
+      var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
     });
   });
 
