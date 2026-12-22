@@ -2,7 +2,7 @@
 
 Responsive personal portfolio of **Thulasidhasan M**, B.Tech IT student and aspiring full stack developer.
 
-**Live site:** add your GitHub Pages link here (for example `https://your-username.github.io/portfolio/`)
+**Live site:** https://thulasidhasan-hub.github.io/portfolio/
 
 ## Built with
 
