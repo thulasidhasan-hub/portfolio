@@ -1,0 +1,191 @@
+/* =========================================================
+   Step 5 and 6: Colours, fonts, spacing, hover, responsive
+   Colours: navy (background), violet (brand), lilac (soft text)
+   Fonts: Poppins (headings), Inter (text)
+   ========================================================= */
+
+:root {
+  --brand: #7c3aed;
+  --brand-dark: #6d28d9;
+  --lilac: #c4b5fd;
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Theme colours (Bootstrap 5.3 reads data-bs-theme) ---------- */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0b1030;
+  --bs-body-bg-rgb: 11, 16, 48;
+  --bs-body-color: #eef0ff;
+  --bs-body-color-rgb: 238, 240, 255;
+  --bs-secondary-color: rgba(238, 240, 255, 0.72);
+  --bs-border-color: #2a3070;
+  --bs-link-color: #c4b5fd;
+  --bs-link-color-rgb: 196, 181, 253;
+  --bs-link-hover-color: #ffffff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  --card-bg: #141a52;
+  --alt-bg: #0e1544;
+  --hero-bg: linear-gradient(160deg, #0b1030 0%, #1d1360 60%, #3b1d8a 100%);
+  --skill-bg: rgba(124, 58, 237, 0.25);
+  --skill-color: #ddd6fe;
+  --nav-active: #c4b5fd;
+}
+[data-bs-theme="light"] {
+  --bs-body-bg: #ffffff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #1b1b3a;
+  --bs-body-color-rgb: 27, 27, 58;
+  --bs-secondary-color: rgba(27, 27, 58, 0.72);
+  --bs-border-color: #ddd6fe;
+  --bs-link-color: #6d28d9;
+  --bs-link-color-rgb: 109, 40, 217;
+  --bs-link-hover-color: #4c1d95;
+  --bs-link-hover-color-rgb: 76, 29, 149;
+  --card-bg: #ffffff;
+  --alt-bg: #f5f3ff;
+  --hero-bg: linear-gradient(160deg, #f5f3ff 0%, #e9e2ff 60%, #ddd6fe 100%);
+  --skill-bg: #ede9fe;
+  --skill-color: #5b21b6;
+  --nav-active: #6d28d9;
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+h1, h2, h3, h4, h5, .brand { font-family: "Poppins", sans-serif; }
+
+/* ---------- Layout ---------- */
+section { padding: 5rem 0; scroll-margin-top: 70px; }
+section.alt { background: var(--alt-bg); }
+
+.section-title { font-weight: 700; margin-bottom: 2rem; }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  margin-top: 0.7rem;
+}
+
+/* ---------- Navbar ---------- */
+.brand {
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.navbar .nav-link { font-weight: 500; }
+.navbar .nav-link.active { color: var(--nav-active); font-weight: 600; }
+
+.theme-btn { display: inline-flex; align-items: center; }
+[data-bs-theme="dark"] .icon-moon { display: none; }
+[data-bs-theme="light"] .icon-sun { display: none; }
+
+/* ---------- Home ---------- */
+.hero { background: var(--hero-bg); padding-top: 7.5rem; padding-bottom: 5rem; }
+.tag { font-size: 0.9rem; padding: 0.5rem 1rem; }
+.role { color: var(--nav-active); }
+.intro { max-width: 34rem; }
+.grad-text {
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: block;
+}
+.hero-img {
+  max-width: 280px;
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(124, 58, 237, 0.5);
+}
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #5b21b6;
+  --bs-btn-active-border-color: #5b21b6;
+}
+
+/* ---------- Cards and hover effects ---------- */
+.card { --bs-card-bg: var(--card-bg); --bs-card-border-color: var(--bs-border-color); border-radius: 16px; overflow: hidden; }
+.hover-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.hover-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(124, 58, 237, 0.35); }
+.btn { transition: transform 0.15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.disabled { transform: none; }
+
+.skill {
+  background: var(--skill-bg);
+  color: var(--skill-color);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.45em 0.9em;
+  margin: 0 0.15rem 0.4rem 0;
+}
+
+.list-group-item { overflow-wrap: anywhere; }
+
+/* ---------- Education timeline ---------- */
+.timeline { border-left: 3px solid var(--brand); margin-left: 0.5rem; padding-left: 1.6rem; }
+.timeline-item { position: relative; padding-bottom: 1.8rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.6rem - 10px);
+  top: 0.3rem;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--bs-body-bg);
+  border: 4px solid var(--brand);
+}
+.timeline-item .when { font-size: 0.85rem; font-weight: 600; color: var(--nav-active); }
+
+/* ---------- Projects ---------- */
+.thumb {
+  height: 150px;
+  padding: 0.9rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  align-content: start;
+  background: linear-gradient(145deg, #4c1d95, #1e1b4b);
+}
+.thumb i { display: block; height: 38px; border-radius: 8px; background: rgba(196, 181, 253, 0.25); }
+.thumb i.wide { grid-column: 1 / -1; height: 52px; background: rgba(196, 181, 253, 0.45); }
+.placeholder-card { background: transparent; border: 2px dashed var(--bs-border-color); min-height: 220px; }
+
+/* ---------- Certifications ---------- */
+.cert { border-top: 5px solid var(--brand); }
+
+/* ---------- Contact form ---------- */
+.form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25); }
+
+/* ---------- Step 6: Media queries (text size and spacing) ---------- */
+@media (max-width: 991.98px) {
+  .hero { padding-top: 6.5rem; }
+  .intro { margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 575.98px) {
+  section { padding: 3.5rem 0; }
+  .hero { padding-top: 6rem; padding-bottom: 3rem; }
+  .hero h1 { font-size: 2.1rem; }
+  .hero-img { max-width: 190px; }
+  .section-title { font-size: 1.7rem; }
+}
+
+/* ---------- Respect people who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hover-card, .btn { transition: none; }
+  .hover-card:hover, .btn:hover { transform: none; }
+}
